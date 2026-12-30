@@ -22,6 +22,7 @@ jobs:
       - name: Sync Content
         run: |
           rsync -av --exclude='.git' --exclude='.github' surge_temp/ ./
+          sed -i 's/^AND,((PROTOCOL,UDP),(DEST-PORT,/AND,((PROTOCOL,UDP),(DST-PORT,/' MyDirectRules
           rm -rf surge_temp
 
       - name: Commit and Push Changes
